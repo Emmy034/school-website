@@ -1,0 +1,24 @@
+/* Academics page styles */
+.academics {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.academics h1 {
+  color: #007bff;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.academics p {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
+
+.subjects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
