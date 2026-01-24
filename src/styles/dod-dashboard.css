@@ -1,0 +1,198 @@
+.dod-dashboard {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.dod-dashboard h1 {
+  color: #333;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.action-section {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  margin-bottom: 40px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.action-section h2 {
+  color: #333;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #dc3545;
+  padding-bottom: 10px;
+}
+
+.discipline-form {
+  display: grid;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 5px;
+  color: #333;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #dc3545;
+  box-shadow: 0 0 5px rgba(220, 53, 69, 0.5);
+}
+
+.discipline-form button {
+  padding: 12px 20px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.discipline-form button:hover:not(:disabled) {
+  background-color: #c82333;
+}
+
+.discipline-form button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  border: 1px solid #f5c6cb;
+}
+
+.actions-history {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.actions-history h2 {
+  color: #333;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #ffc107;
+  padding-bottom: 10px;
+}
+
+.actions-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.actions-table thead {
+  background-color: #f8f9fa;
+}
+
+.actions-table th {
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 2px solid #ddd;
+}
+
+.actions-table td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+.actions-table tr:hover {
+  background-color: #f8f9fa;
+}
+
+.action-type {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.action-type.warning {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.action-type.suspension {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.action-type.detention {
+  background-color: #d1ecf1;
+  color: #0c5460;
+}
+
+.action-type.expulsion {
+  background-color: #f8d7da;
+  color: #721c24;
+  font-weight: bold;
+}
+
+.action-type.counseling {
+  background-color: #d1ecf1;
+  color: #0c5460;
+}
+
+.action-type.community-service {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  background-color: #28a745;
+  color: white;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  .actions-table {
+    font-size: 14px;
+  }
+
+  .actions-table th,
+  .actions-table td {
+    padding: 8px;
+  }
+
+  .discipline-form button {
+    width: 100%;
+  }
+}

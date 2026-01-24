@@ -1,46 +1,77 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { db } from '../firebase';
+import { collection, query, where, getDocs, onSnapshot } from 'firebase/firestore';
 import '../styles/signup.css';
 
 function Signup() {
-  const [form, setForm] = useState({ name: '', email: '', password: '', role: '' });
+  const [form, setForm] = useState({ name: '', email: '', password: '', role: '', studentId: '' });
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [masterExists, setMasterExists] = useState(false);
   const navigate = useNavigate();
+  const { signup } = useAuth();
+
+  // Check if master already exists on component mount
+  useEffect(() => {
+    // listen in real-time so the option appears/disappears immediately when master doc is added/removed
+    const q = query(collection(db, 'users'), where('role', '==', 'master'));
+    const unsub = onSnapshot(q, (snap) => {
+      setMasterExists(snap.docs.length > 0);
+    }, (err) => {
+      console.error('Error checking master:', err);
+    });
+
+    return () => unsub();
+  }, []);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Simple demo signup with data persistence
-    if (form.name && form.email && form.password && form.role) {
-      // Store user data in localStorage
-      const userData = {
-        name: form.name,
-        email: form.email,
-        role: form.role,
-        id: Date.now() // Simple ID generation
-      };
-      
-      // Get existing users or create empty array
-      const existingUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
-      
-      // Check if email already exists
-      const emailExists = existingUsers.some(user => user.email === form.email);
-      
-      if (emailExists) {
-        alert('An account with this email already exists. Please use a different email.');
+    setError('');
+    setLoading(true);
+
+    try {
+      // Re-check master existence at submit time to avoid stale state/race
+      if (form.role === 'master') {
+        const q2 = query(collection(db, 'users'), where('role', '==', 'master'));
+        const snap2 = await getDocs(q2);
+        if (snap2.docs.length > 0) {
+          setError('Master account already exists. Only one master allowed in the system.');
+          setLoading(false);
+          return;
+        }
+      }
+      if (!form.name || !form.email || !form.password || !form.role) {
+        setError('Please fill all fields');
+        setLoading(false);
         return;
       }
-      
-      // Add new user
-      existingUsers.push(userData);
-      localStorage.setItem('registeredUsers', JSON.stringify(existingUsers));
-      
-      alert(`Signup successful! Welcome ${form.name} (${form.role}). Redirecting to login.`);
-      navigate('/login');
-    } else {
-      alert('Please fill all fields');
+
+      // Check if trying to signup as master when one already exists
+      if (form.role === 'master' && masterExists) {
+        setError('Master account already exists. Only one master allowed in the system.');
+        setLoading(false);
+        return;
+      }
+
+      // Student ID is required only for students
+      if (form.role === 'student' && !form.studentId) {
+        setError('Student ID is required for students');
+        setLoading(false);
+        return;
+      }
+
+      await signup(form.email, form.password, form.name, form.role, form.studentId);
+      navigate('/dashboard');
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -49,6 +80,7 @@ function Signup() {
       <h1>Signup</h1>
       <p>Join our community by creating an account.</p>
       <form onSubmit={handleSubmit} className="signup-form">
+        {error && <div className="error-message">{error}</div>}
         <div className="form-group">
           <label htmlFor="name">Full Name:</label>
           <input
@@ -94,14 +126,31 @@ function Signup() {
             <option value="">Select Role</option>
             <option value="student">Student</option>
             <option value="teacher">Teacher</option>
-            <option value="master">Master</option>
-            <option value="other-leader">Other Leader</option>
-            <option value="dos">DOS</option>
+            {!masterExists && <option value="master">Master</option>}
+            <option value="dos">DOS (Dean of Students)</option>
+            <option value="dod">DOD (Director of Discipline)</option>
             <option value="bursar">Bursar</option>
-            <option value="dod">DOD</option>
           </select>
         </div>
-        <button type="submit" className="signup-btn">Signup</button>
+
+        {form.role === 'student' && (
+          <div className="form-group">
+            <label htmlFor="studentId">Student ID (ADM Number):</label>
+            <input
+              type="text"
+              id="studentId"
+              name="studentId"
+              value={form.studentId}
+              onChange={handleChange}
+              placeholder="e.g., STU001 or ADM12345"
+              required={form.role === 'student'}
+            />
+          </div>
+        )}
+
+        <button type="submit" className="signup-btn" disabled={loading}>
+          {loading ? 'Signing up...' : 'Signup'}
+        </button>
       </form>
       <p>Already have an account? <Link to="/login">Login here</Link></p>
     </div>

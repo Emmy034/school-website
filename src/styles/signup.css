@@ -58,6 +58,22 @@
   font-family: inherit;
 }
 
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #28a745;
+  box-shadow: 0 0 5px rgba(40, 167, 69, 0.5);
+}
+
+.error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  border: 1px solid #f5c6cb;
+}
+
 .signup-btn {
   background-color: #28a745;
   color: white;
@@ -69,9 +85,14 @@
   transition: all 0.3s ease;
 }
 
-.signup-btn:hover {
+.signup-btn:hover:not(:disabled) {
   background-color: #218838;
   transform: translateY(-2px);
+}
+
+.signup-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
 }
 
 @keyframes fadeIn {
